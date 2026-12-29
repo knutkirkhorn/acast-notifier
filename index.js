@@ -17,7 +17,7 @@ if (!config.shows) {
 }
 
 const apiBaseUrl = 'https://feeder.acast.com/api/v1/shows';
-const podcastBaseUrl = 'https://play.acast.com/s';
+const episodeBaseUrl = 'https://play.acast.com/s';
 const shows = config.shows.split(',').map(show => show.trim()).filter(show => show !== '');
 
 // Ensure at least one show is provided
@@ -51,14 +51,14 @@ async function checkForNewEpisode(show) {
 
 		if (!initialCheck) {
 			// eslint-disable-next-line unicorn/consistent-destructuring
-			const podcastUrl = `${podcastBaseUrl}/${show.name}/${episode.acastId}`;
+			const episodeUrl = `${episodeBaseUrl}/${show.name}/${episode.acastId}`;
 			const embedMessage = new EmbedBuilder()
-				.setTitle('🎙️ **New Podcast** 🎙️')
+				.setTitle('🎙️ **New Episode** 🎙️')
 				.setThumbnail(episode.image)
 				.addFields({name: 'Title', value: episode.title})
 				.addFields({name: 'Duration', value: dayjs.duration(new Date(0).setSeconds(episode.duration)).format('HH:mm:ss')})
 				.addFields({name: 'Date', value: Formatters.time(new Date(episode.publishDate), Formatters.TimestampStyles.RelativeTime)})
-				.addFields({name: 'URL', value: `Listen to the podcast [here](${podcastUrl})`});
+				.addFields({name: 'URL', value: `Listen to the episode [here](${episodeUrl})`});
 
 			await webhookClient.send({embeds: [embedMessage]});
 		}
@@ -79,7 +79,7 @@ async function checkForNewEpisode(show) {
 // Make it run forever
 while (true) {
 	try {
-		console.log('Checking for new podcasts at:', new Date());
+		console.log('Checking for new episodes at:', new Date());
 
 		for (let index = 0; index < watchingShows.length; index++) {
 			const watchingShow = watchingShows[index];
